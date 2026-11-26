@@ -18,6 +18,6 @@
     sqlitebrowser
     postman
     obs-studio
-    blender
+    blender httptoolkit
   ];
 }
