@@ -16,18 +16,27 @@
     icu
   ];
 
-
   boot.loader.systemd-boot.configurationLimit = 10;
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
   ];
   zramSwap.enable = true;
+  # Kill the app under heaviest memory pressure instead of freezing the desktop.
+  systemd.oomd.enableUserSlices = true;
 
   # Retry stalled downloads automatically instead of hanging
   nix.settings.connect-timeout = 10;
   nix.settings.stalled-download-timeout = 300;
   nix.settings.download-attempts = 5;
+
+  # Weekly store cleanup: keep two weeks of generations for rollback.
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+  };
+  nix.optimise.automatic = true;
 
   environment.systemPackages = with pkgs; [
     git
