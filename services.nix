@@ -33,6 +33,8 @@
             "node.name" = "rnnoise_source";
             "media.class" = "Audio/Source";
             "audio.rate" = 48000;
+            # WirePlumber routes recordings through the filter for the selected mic.
+            "filter.smart" = true;
           };
         };
       }
@@ -51,17 +53,31 @@
   # LocalSend (opens its port in the firewall)
   programs.localsend.enable = true;
 
-  # Tailscale
+  # Tailscale; the operator flag allows `tailscale serve` without sudo
   services.tailscale.enable = true;
+  services.tailscale.extraSetFlags = [ "--operator=lord2ve" ];
   networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
-  # Sunshine (screen streaming), started manually when needed
+  # Sunshine (screen streaming), started manually when needed.
+  # Reachable only over Tailscale; Niri's screencopy needs no root capability.
   services.sunshine = {
     enable = true;
     autoStart = false;
-    capSysAdmin = true;
-    openFirewall = true;
+    capSysAdmin = false;
+    openFirewall = false;
+    settings = {
+      # Web UI from this machine only
+      origin_web_ui_allowed = "pc";
+      upnp = "disabled";
+      # Reject unencrypted streams
+      lan_encryption_mode = 2;
+      wan_encryption_mode = 2;
+    };
   };
+
+  # Disk health monitoring and firmware updates
+  services.smartd.enable = true;
+  services.fwupd.enable = true;
 
   # Tor Browser + just
   environment.systemPackages = with pkgs; [

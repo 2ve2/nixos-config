@@ -17,6 +17,8 @@
   ];
 
   boot.loader.systemd-boot.configurationLimit = 10;
+  # Editing kernel parameters at the boot menu would allow a root shell
+  boot.loader.systemd-boot.editor = false;
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"

@@ -9,5 +9,8 @@
 
   programs.gamemode.enable = true;
 
+  # Expose /dev/ntsync; GE-Proton uses it automatically for faster Windows sync
+  boot.kernelModules = [ "ntsync" ];
+
   environment.systemPackages = [ pkgs.mangohud ];
 }
