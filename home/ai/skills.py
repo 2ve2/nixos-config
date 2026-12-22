@@ -77,10 +77,12 @@ def install(bundle, cli):
             # the installed copies read-only. Do not change the immutable bundle.
             for entry in [target, *target.rglob("*")]:
                 entry.chmod(entry.stat().st_mode | stat.S_IWUSR)
-            staged.append((target, source["skill"]))
-        for path, skill in staged:
+            # A source selects one skill name, "*", or a list of names.
+            skills = source["skill"]
+            staged.append((target, [skills] if isinstance(skills, str) else list(skills)))
+        for path, skills in staged:
             subprocess.run(
-                [str(cli), "add", str(path), "--global", "--agent", "*", "--skill", skill, "--yes"],
+                [str(cli), "add", str(path), "--global", "--agent", "*", "--skill", *skills, "--yes"],
                 check=True,
             )
     # Local global installs do not refresh skills.sh's remote lock entries.

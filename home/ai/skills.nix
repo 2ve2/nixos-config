@@ -15,7 +15,21 @@ let
       rev = "c55ee46073ed923f86ce59a5eb3b6d895095d1b7";
       hash = "sha256-L3CpIT2DeI+fUFl9fcygojtQo2DzEen69rMD1XqR1vM=";
       subdir = "";
-      skill = "*";
+      skill = [
+        "code-review"
+        "codebase-design"
+        "diagnosing-bugs"
+        "domain-modeling"
+        "grilling"
+        "handoff"
+        "pr"
+        "prototype"
+        "research"
+        "resolving-merge-conflicts"
+        "tdd"
+        "wizard"
+        "writing-for-agents"
+      ];
     }
     (import ./pi-base/chrome-skill.nix { inherit pkgs; }).source
     {
@@ -48,7 +62,12 @@ let
       rev = "477bcb28c9812b385cb51a4605ddf30d7b2266e2";
       hash = "sha256-vh9T4eqvexVzF9NqsASvTHrA43JSUkuEVQU17mERMSU=";
       subdir = "/.claude/skills";
-      skill = "*";
+      skill = [
+        "ui-ux-pro-max"
+        "design-system"
+        "ui-styling"
+        "banner-design"
+      ];
       repairUiSearch = true;
     }
   ];
