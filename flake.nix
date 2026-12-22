@@ -13,6 +13,11 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
     # ChatGPT account proxy for Pi. Its Nix flake exists only in 1.25 betas.
     codex-lb.url = "github:Soju06/codex-lb/v1.25.0-beta.9";
+    # One color palette and font set for the apps that opt in.
+    stylix = {
+      url = "github:nix-community/stylix/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -22,6 +27,7 @@
       home-manager,
       llm-agents,
       codex-lb,
+      stylix,
       ...
     }:
     {
@@ -39,6 +45,7 @@
               aiPackages = llm-agents.packages.x86_64-linux;
               codexLbPackage = codex-lb.packages.x86_64-linux.default;
             };
+            home-manager.sharedModules = [ stylix.homeModules.stylix ];
             home-manager.users.lord2ve = import ./home/home.nix;
           }
         ];

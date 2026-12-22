@@ -32,6 +32,7 @@ _:
     ./terminal/starship.nix
     ./ai/skills.nix
     ./ai/agent-hooks
+    ./desktop/theme.nix
   ];
 
   programs.bash = {
