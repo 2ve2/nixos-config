@@ -1,0 +1,31 @@
+# Run the same read-only checks as `just check`, `just lint`, and `just fmt-check`
+# on every push to main and every pull request. Nothing is built or activated.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Tools come from the flake's own pinned nixpkgs, so versions match local runs.
+      TOOLS: --inputs-from . nixpkgs#just nixpkgs#statix nixpkgs#deadnix nixpkgs#nixfmt
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: cachix/install-nix-action@bb0495a1086c46893eee56f32fd192dfe4a15bb9 # v32.0.0
+
+      - name: Evaluate the flake
+        run: nix shell $TOOLS --command just check
+
+      - name: Lint
+        run: nix shell $TOOLS --command just lint
+
+      - name: Check formatting
+        run: nix shell $TOOLS --command just fmt-check
