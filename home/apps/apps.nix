@@ -53,7 +53,6 @@ in
     sqlitebrowser
     postman
     obs-studio
-    blender
     httptoolkit
   ];
 }
