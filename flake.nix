@@ -17,6 +17,7 @@
 
   outputs =
     {
+      self,
       nixpkgs,
       home-manager,
       llm-agents,
@@ -27,6 +28,8 @@
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         modules = [
           ./system/configuration.nix
+          # `nixos-version --configuration-revision` shows the commit that built this generation.
+          { system.configurationRevision = self.rev or self.dirtyRev or null; }
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
