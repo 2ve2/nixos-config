@@ -14,6 +14,7 @@
     ./ai.nix
     ./dev.nix
     ./desktop.nix
+    ./desktop-services.nix
     ./services.nix
     ./gaming.nix
     ./zsh.nix
@@ -52,9 +53,8 @@
     LC_TIME = "en_US.UTF-8";
   };
 
-  # Enable the GNOME Desktop Environment.
+  # GDM login screen; the desktop is niri (see desktop-services.nix)
   services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
