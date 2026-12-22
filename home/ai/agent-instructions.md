@@ -15,6 +15,10 @@ Use parallel agents for focused independent work when available, with at most tw
 - Before a run that will take more than a few minutes, say roughly how long and what you are waiting for.
 - A pasted image path (for example `/tmp/pi-clipboard-*.png`) is an image: read it before answering.
 
+## Git
+
+- Pull `main` before starting.
+
 ## Skills and subagents
 
 - Global skills live in `~/.agents/skills/<name>/SKILL.md`; repository skills in `<repo>/.agents/skills/<name>/SKILL.md`.
