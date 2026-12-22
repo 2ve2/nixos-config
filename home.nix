@@ -34,6 +34,7 @@
     ./terminal-extras.nix
     ./starship.nix
     ./skills.nix
+    ./agent-hooks
   ];
 
   programs.bash = {
