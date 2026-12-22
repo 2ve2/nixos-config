@@ -2,5 +2,5 @@
 { pkgs, ... }:
 
 {
-  home.packages = [ (pkgs.callPackage ./packages/agent-reach { }) ];
+  home.packages = [ (pkgs.callPackage ../../packages/agent-reach { }) ];
 }

@@ -26,7 +26,7 @@
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         modules = [
-          ./configuration.nix
+          ./system/configuration.nix
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
@@ -36,7 +36,7 @@
               aiPackages = llm-agents.packages.x86_64-linux;
               codexLbPackage = codex-lb.packages.x86_64-linux.default;
             };
-            home-manager.users.lord2ve = import ./home.nix;
+            home-manager.users.lord2ve = import ./home/home.nix;
           }
         ];
       };

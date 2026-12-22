@@ -2,7 +2,7 @@
 { pkgs, ... }:
 let
   # Reuse the configured browser instead of downloading a render binary.
-  openDesignPackage = pkgs.callPackage ./packages/open-design {
+  openDesignPackage = pkgs.callPackage ../../packages/open-design {
     browser = pkgs.google-chrome;
   };
 in

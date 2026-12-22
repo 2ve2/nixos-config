@@ -9,32 +9,33 @@
   home.homeDirectory = "/home/lord2ve";
   home.stateVersion = "26.05";
 
+  # Order matters only for the order of installed packages; keep it stable.
   imports = [
-    ./terminal.nix
-    ./dev.nix
-    ./apps.nix
-    ./ai.nix
-    ./chrome-devtools
-    ./git.nix
-    ./cursor.nix
-    ./ghostty.nix
-    ./niri.nix
-    ./noctalia.nix
-    ./ghostty-colors.nix
-    ./agent-reach.nix
-    ./our-free-model.nix
-    ./open-design.nix
-    ./voice
-    ./pi.nix
-    ./codex-lb.nix
-    ./brave.nix
-    ./zsh.nix
-    ./vscode-settings.nix
-    ./vscode-keyring.nix
-    ./terminal-extras.nix
-    ./starship.nix
-    ./skills.nix
-    ./agent-hooks
+    ./terminal/terminal.nix
+    ./apps/dev.nix
+    ./apps/apps.nix
+    ./ai/ai.nix
+    ./ai/chrome-devtools
+    ./terminal/git.nix
+    ./desktop/cursor.nix
+    ./terminal/ghostty.nix
+    ./desktop/niri.nix
+    ./desktop/noctalia.nix
+    ./terminal/ghostty-colors.nix
+    ./ai/agent-reach.nix
+    ./ai/our-free-model.nix
+    ./ai/open-design.nix
+    ./ai/voice
+    ./ai/pi.nix
+    ./ai/codex-lb.nix
+    ./apps/brave.nix
+    ./terminal/zsh.nix
+    ./apps/vscode-settings.nix
+    ./apps/vscode-keyring.nix
+    ./terminal/terminal-extras.nix
+    ./terminal/starship.nix
+    ./ai/skills.nix
+    ./ai/agent-hooks
   ];
 
   programs.bash = {

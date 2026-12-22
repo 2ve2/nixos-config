@@ -42,10 +42,10 @@ in
 
   _module.args = {
     inherit setup;
-    androidTools = import ./packages/android-re-toolchain {
+    androidTools = import ../../packages/android-re-toolchain {
       inherit pkgs;
       inherit (setup) androidLab;
     };
-    reaTools = import ./packages/rea { inherit pkgs; };
+    reaTools = import ../../packages/rea { inherit pkgs; };
   };
 }

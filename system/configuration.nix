@@ -9,14 +9,14 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./my-settings.nix
-    ./niri-system.nix
+    ./niri.nix
     ./ssh.nix
-    ./ai-system.nix
-    ./dev-system.nix
+    ./ai.nix
+    ./dev.nix
     ./desktop.nix
     ./services.nix
     ./gaming.nix
-    ./zsh-system.nix
+    ./zsh.nix
     ./nix-partition.nix
   ];
 
