@@ -1,30 +1,33 @@
-_:
-
+{ config, ... }:
+let
+  # Midnight Ink palette from Stylix (home/desktop/theme.nix).
+  c = config.lib.stylix.colors.withHashtag;
+in
 {
   # Midnight Ink colors for Ghostty, matching Niri and Noctalia.
   programs.ghostty.settings = {
-    background = "#0f0f0f";
-    foreground = "#e4e4e4";
-    "cursor-color" = "#e4e4e4";
-    "selection-background" = "#252525";
-    "selection-foreground" = "#e4e4e4";
+    background = c.base00;
+    foreground = c.base05;
+    "cursor-color" = c.base05;
+    "selection-background" = c.base02;
+    "selection-foreground" = c.base05;
     palette = [
-      "0=#0f0f0f"
-      "1=#f46e56"
-      "2=#86d779"
-      "3=#f5eb7f"
-      "4=#358ee9"
-      "5=#d1b6ff"
-      "6=#0dbdbe"
-      "7=#e4e4e4"
-      "8=#808080"
-      "9=#f46e56"
-      "10=#86d779"
-      "11=#f5eb7f"
-      "12=#358ee9"
-      "13=#d1b6ff"
-      "14=#0dbdbe"
-      "15=#ffffff"
+      "0=${c.base00}"
+      "1=${c.base08}"
+      "2=${c.base0B}"
+      "3=${c.base0A}"
+      "4=${c.base0D}"
+      "5=${c.base0E}"
+      "6=${c.base0C}"
+      "7=${c.base05}"
+      "8=${c.base03}"
+      "9=${c.base08}"
+      "10=${c.base0B}"
+      "11=${c.base0A}"
+      "12=${c.base0D}"
+      "13=${c.base0E}"
+      "14=${c.base0C}"
+      "15=${c.base07}"
     ];
   };
 }

@@ -9,11 +9,8 @@
 }:
 
 let
-  # Midnight Ink v2: neutral black, OKLCH-tuned and contrast-checked accents.
-  colors = {
-    base02 = "#252525";
-    base0D = "#358ee9";
-  };
+  # Midnight Ink palette from Stylix (home/desktop/theme.nix).
+  colors = config.lib.stylix.colors.withHashtag;
   ghostty = lib.getExe pkgs.ghostty;
   noctalia = lib.getExe pkgs.noctalia;
   voiceAction = lib.getExe (import ../ai/voice/action.nix { inherit aiPackages pkgs; });

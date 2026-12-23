@@ -1,20 +1,23 @@
 # Two-line Starship prompt with Midnight Ink colors.
-_: {
+{ config, ... }:
+let
+  # Midnight Ink palette from Stylix (home/desktop/theme.nix).
+  c = config.lib.stylix.colors.withHashtag;
+in
+{
   programs.starship.settings = {
     add_newline = false;
     palette = "midnight";
     # base16 roles, matching the Ghostty and Niri colors.
     palettes.midnight = {
-      base00 = "#0f0f0f";
-      base03 = "#808080";
-      base04 = "#a4a4a4";
-      red = "#f46e56";
-      orange = "#f07fbf";
-      yellow = "#f5eb7f";
-      green = "#86d779";
-      cyan = "#0dbdbe";
-      blue = "#358ee9";
-      purple = "#d1b6ff";
+      inherit (c) base00 base03 base04;
+      red = c.base08;
+      orange = c.base09;
+      yellow = c.base0A;
+      green = c.base0B;
+      cyan = c.base0C;
+      blue = c.base0D;
+      purple = c.base0E;
     };
     # A quiet second line keeps long paths and Git details off the input line.
     format = "[╭─](fg:base03)$username$hostname$directory$git_branch$git_status$git_state$nix_shell$nodejs$python$rust$cmd_duration$jobs$status$line_break[╰─](fg:base03)$character";

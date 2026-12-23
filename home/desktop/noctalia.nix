@@ -1,24 +1,10 @@
 # Install Noctalia and declare its stable shell preferences without owning runtime state.
 
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
-  # Midnight Ink v2: neutral black, OKLCH-tuned and contrast-checked accents.
-  colors = {
-    base00 = "#0f0f0f";
-    base01 = "#191919";
-    base02 = "#252525";
-    base03 = "#808080";
-    base05 = "#e4e4e4";
-    base06 = "#f2f2f2";
-    base07 = "#ffffff";
-    base08 = "#f46e56";
-    base0A = "#f5eb7f";
-    base0B = "#86d779";
-    base0C = "#0dbdbe";
-    base0D = "#358ee9";
-    base0E = "#d1b6ff";
-  };
+  # Midnight Ink palette from Stylix (home/desktop/theme.nix).
+  colors = config.lib.stylix.colors.withHashtag;
   toml = pkgs.formats.toml { };
   json = pkgs.formats.json { };
 in
