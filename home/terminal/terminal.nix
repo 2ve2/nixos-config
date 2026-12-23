@@ -41,5 +41,6 @@
     yq-go
     tree
     tokei
+    sops # edit secrets/*.yaml: `sops secrets/<file>.yaml`
   ];
 }

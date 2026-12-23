@@ -19,6 +19,7 @@
     ./gaming.nix
     ./zsh.nix
     ./nix-partition.nix
+    ./secrets.nix
   ];
 
   # Use the systemd-boot EFI boot loader.

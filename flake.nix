@@ -18,6 +18,11 @@
       url = "github:nix-community/stylix/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Secrets encrypted in Git, decrypted to /run/secrets at activation.
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -28,12 +33,14 @@
       llm-agents,
       codex-lb,
       stylix,
+      sops-nix,
       ...
     }:
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         modules = [
           ./system/configuration.nix
+          sops-nix.nixosModules.sops
           # `nixos-version --configuration-revision` shows the commit that built this generation.
           { system.configurationRevision = self.rev or self.dirtyRev or null; }
           home-manager.nixosModules.home-manager
