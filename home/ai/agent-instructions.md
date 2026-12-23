@@ -14,10 +14,18 @@ Use parallel agents for focused independent work when available, with at most tw
 - When the next step is obvious and reversible, take it. Ask only when the choice is really mine: one short question with a recommended default.
 - Before a run that will take more than a few minutes, say roughly how long and what you are waiting for.
 - A pasted image path (for example `/tmp/pi-clipboard-*.png`) is an image: read it before answering.
+- Reply in the language I write in; keep code, commit messages, and files in English.
+
+## Projects
+
+- In a new project that needs tools, add a `flake.nix` dev shell and an `.envrc` containing `use flake` (direnv is installed).
+- Once a project's commands and layout are settled, write `AGENTS.md` (layout, commands, conventions) and a `CLAUDE.md` containing `@AGENTS.md`; update them when those change.
+- Use Bun for JavaScript and TypeScript projects unless the project already uses another package manager.
 
 ## Git
 
 - Pull `main` before starting.
+- Commit under my name, with no AI co-author or attribution lines in commits or pull requests.
 - Waiting on CI: use `gh pr checks --watch --interval 30` or `gh run watch --interval 30`, never the 3-second default, and read many items with one `gh api graphql` query. All agents share one GitHub quota.
 
 ## Skills and subagents
