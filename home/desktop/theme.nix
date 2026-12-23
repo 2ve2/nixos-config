@@ -34,7 +34,7 @@
       base06 = "f2f2f2";
       base07 = "ffffff";
       base08 = "f46e56";
-      base09 = "f07fbf";
+      base09 = "f4ad66";
       base0A = "f5eb7f";
       base0B = "86d779";
       base0C = "0dbdbe";
