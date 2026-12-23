@@ -1,4 +1,4 @@
-_:
+{ pkgs, ... }:
 
 # One palette for every app that opts in. Targets are enabled one by one;
 # nothing is themed unless it is listed here.
@@ -7,6 +7,21 @@ _:
     enable = true;
     autoEnable = false;
     polarity = "dark";
+
+    # GTK apps: adw-gtk3 plus a stylesheet from this palette. No Flatpak apps are installed.
+    targets.gtk = {
+      enable = true;
+      flatpakSupport.enable = false;
+    };
+
+    # Keep the GTK font GTK already uses.
+    fonts = {
+      sansSerif = {
+        package = pkgs.adwaita-fonts;
+        name = "Adwaita Sans";
+      };
+      sizes.applications = 11;
+    };
 
     # Midnight Ink, the colors niri, Noctalia, Starship, and Ghostty use.
     base16Scheme = {
