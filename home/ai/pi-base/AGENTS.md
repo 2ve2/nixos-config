@@ -30,6 +30,7 @@ Use native sessions and compaction for conversation history. Record durable proj
 
 - Pull `main` before starting.
 - Commit under my name, with no AI co-author or attribution lines in commits or pull requests.
+- Create new GitHub repositories as private unless I say otherwise.
 - Waiting on CI: use `gh pr checks --watch --interval 30` or `gh run watch --interval 30`, never the 3-second default, and read many items with one `gh api graphql` query. All agents share one GitHub quota.
 
 ## Skills and subagents
