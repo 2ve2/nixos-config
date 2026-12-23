@@ -76,6 +76,7 @@ in
       ];
       center = [
         "clock"
+        "awqat"
         "group:system"
       ];
       capsule_group = [
@@ -154,6 +155,9 @@ in
     };
 
     widget.clock.format = "{:%-I:%M %p}";
+
+    # Prayer times plugin, enabled in Settings → Plugins (state, not config).
+    widget.awqat.type = "2ve2/awqat:bar";
 
     widget.cpu_usage = {
       type = "sysmon";
