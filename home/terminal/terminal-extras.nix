@@ -17,6 +17,9 @@
   # Opt out of gh usage telemetry; extensions have separate settings.
   home.sessionVariables.GH_TELEMETRY = "false";
 
+  # Personal scripts kept outside this repository.
+  home.sessionPath = [ "$HOME/.local/bin" ];
+
   programs.bash.shellAliases = {
     ".." = "cd ..";
     "..." = "cd ../..";
